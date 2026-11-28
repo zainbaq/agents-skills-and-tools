@@ -8,7 +8,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("video"); ap.add_argument("lines"); ap.add_argument("vodir"); ap.add_argument("out")
 ap.add_argument("--bed", type=float, default=0.5, help="original audio level when nobody is speaking (0-1)")
 a = ap.parse_args()
-lines = json.load(open(a.lines))
+lines = json.load(open(a.lines, encoding="utf-8"))
 cmd = ["ffmpeg", "-v", "error", "-y", "-i", a.video]
 parts, labels = [], []
 COMP = "acompressor=threshold=-24dB:ratio=4:attack=3:release=100"

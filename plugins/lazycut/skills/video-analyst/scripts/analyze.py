@@ -90,5 +90,5 @@ if __name__ == "__main__":
     info.update({"window": [a.start, end], "sample_fps": round(fps, 3), "sheets": files,
                  "mean_volume_db": loudness(a.src) if info["has_audio"] else None,
                  "dead_time": dead, "motion": track})
-    json.dump(info, open(os.path.join(a.out, "analysis.json"), "w"))
+    json.dump(info, open(os.path.join(a.out, "analysis.json"), "w", encoding="utf-8"))
     print(json.dumps({k: v for k, v in info.items() if k != "motion"}, indent=1))

@@ -87,7 +87,7 @@ def check(p):
     return out
 
 if __name__ == "__main__":
-    res = check(json.load(open(sys.argv[1])))
+    res = check(json.load(open(sys.argv[1], encoding="utf-8")))
     for r in res:
         print(f'{r["severity"].upper():5} {r["rule"]:20} {r["field"]:14} {r["message"]}')
     blocks = sum(r["severity"] == "block" for r in res)

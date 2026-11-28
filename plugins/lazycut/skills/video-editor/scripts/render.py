@@ -66,7 +66,7 @@ def clean(text):  # caption fonts have no emoji glyphs: drop them rather than re
     return re.sub(r"[^\x20-\x7E -ɏ‐-‧]", "", text).strip()
 
 def main(plan_path):
-    p = json.load(open(plan_path))
+    p = json.load(open(plan_path, encoding="utf-8"))
     layout = p.get("layout", "fit")
     dur = p["end"] - p["start"]
     fontfile = find_font()
@@ -120,7 +120,7 @@ def main(plan_path):
         t0, t1 = max(0, c["t0"]), min(dur, c["t1"])
         for j, line in enumerate(lines):
             tf = os.path.join(tmp, f"c{i}_{j}.txt")
-            open(tf, "w").write(line)
+            open(tf, "w", encoding="utf-8").write(line)
             draws.append(
                 f"drawtext=fontfile='{ffpath(fontfile)}':textfile='{ffpath(tf)}':fontsize={size}:"
                 f"fontcolor={COLORS.get(c.get('color', 'white'), 'white')}:borderw={max(4, size // 10)}:bordercolor=black:"
@@ -128,7 +128,7 @@ def main(plan_path):
                 f"alpha='min(1,(t-{t0})/0.15)'")
     graph = chain + (";[base]" + ",".join(draws) + "[v]" if draws else ";[base]null[v]")
     gf = os.path.join(tmp, "graph.txt")
-    open(gf, "w").write(graph)
+    open(gf, "w", encoding="utf-8").write(graph)
     cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(p["start"]), "-to", str(p["end"]), "-i", p["source"],
            "-filter_complex_script", gf, "-map", "[v]", "-map", "0:a?", "-r", "30",
            "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p",

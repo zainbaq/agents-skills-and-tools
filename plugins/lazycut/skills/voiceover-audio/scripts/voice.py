@@ -16,7 +16,7 @@ a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 k = Kokoro(os.path.join(a.models, "kokoro-v1.0.onnx"), os.path.join(a.models, "voices-v1.0.bin"))
 ok = True
-for ln in json.load(open(a.lines)):
+for ln in json.load(open(a.lines, encoding="utf-8")):
     audio, sr = k.create(ln["text"], voice=a.voice, speed=a.speed, lang="en-us")
     # trim leading/trailing silence so the line starts exactly at t0
     idx = np.where(np.abs(audio) > 0.01)[0]
