@@ -38,5 +38,6 @@ Run on 2026-11-27 against version 0.1.0, one arm (`--ablation none`):
 | `clip-finder` | 3 | 6 of 6 cases passed |
 | `youtube-gaming-seo` | 3 | 6 of 6 cases passed, after its description was widened to cover "posting to YouTube" requests |
 | The other seven skills | 1 | 42 of 42 cases passed |
+| `game-primer` (added in 0.2.0) | 0 | Not run yet |
 
 A single run per case is a weak signal. Rerun with three runs before relying on a result.

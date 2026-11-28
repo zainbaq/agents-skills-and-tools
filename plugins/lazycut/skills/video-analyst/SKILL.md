@@ -21,6 +21,7 @@ Turn a video file into a timestamped account of what happens in it, plus the fac
 - **Video path** (required): the path to the video file. Keep it read-only. If the file is missing or zero-length, say it did not arrive and ask for it again.
 - **Output folder** (required from a caller; default `lazycut-out/analysis/<video name>/` in the working directory): where contact sheets, `analysis.json`, and the report are written. It must not be the folder holding the video.
 - **Creator-confirmed facts** (optional): run-quality statements such as no damage, hit counts, first try.
+- **Game primer path** (optional): a primer written by the game-primer skill. Read it first: it names the events, on-screen cues, and HUD positions for this game, and the claims that need the creator's confirmation.
 - **Requirements**: Python 3 (standard library only) and `ffmpeg` with `ffprobe` on the path. Web search for step 5.
 
 ## Process

@@ -15,7 +15,7 @@ A general-purpose collection of unrelated skills is not a pod and does not ship 
 
 | Pod | Job | Skills |
 | --- | --- | --- |
-| [`lazycut`](plugins/lazycut/) | Takes raw gameplay footage to a published short-form post. | 9 |
+| [`lazycut`](plugins/lazycut/) | Takes raw gameplay footage to a published short-form post. | 10 |
 
 ### lazycut
 
@@ -23,6 +23,7 @@ The skills, in the order they usually run:
 
 | Skill | What it does |
 | --- | --- |
+| `game-primer` | Researches a game and writes the event primer the other skills read: what to look for on screen and which claims need confirming. |
 | `video-analyst` | Produces a timestamped account of a video from sampled frames, plus the facts the creator must confirm. |
 | `clip-finder` | Picks clip candidates from an analysed video and returns exact ranges to cut. |
 | `clip-batch-planner` | Plans a batch of videos into clip ideas and a posting schedule, and drives the other skills. |

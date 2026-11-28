@@ -23,6 +23,7 @@ Write the per-platform package for a short-form clip and run the pre-publish gat
 - **Channel brief path** (required when writing a package): the source of truth for handle, links, playlists, templates, and run-quality history. A blank template is at [references/channel-brief.example.md](references/channel-brief.example.md). If no brief is given, ask for one; do not invent channel facts.
 - **Creator-confirmed facts** (optional): no damage, hit count, first try, final boss, and similar.
 - **Output folder** (required from a caller; default `lazycut-out/packages/<clip name>/` in the working directory).
+- **Game primer path** (optional): a primer written by the game-primer skill. Read it first: it names the events, on-screen cues, and HUD positions for this game, and the claims that need the creator's confirmation.
 - **Requirements**: Python 3 (standard library only) for the gate. Web search.
 
 ## Process

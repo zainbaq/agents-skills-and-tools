@@ -21,6 +21,7 @@ Pick clip candidates from an analysed video and hand the chosen one to the video
 - **Output folder** (required from a caller; default `lazycut-out/clips/<video name>/` in the working directory).
 - **Prompt** (optional): the creator's request in plain language ("longest counter chain", "the finisher", "best 30 seconds"). If none is given, use the saved prompts for the content type below.
 - **Target platform and length** (optional): default 20 to 45 s for Shorts and Reels.
+- **Game primer path** (optional): a primer written by the game-primer skill. Read it first: it names the events, on-screen cues, and HUD positions for this game, and the claims that need the creator's confirmation.
 - **Requirements**: the video-analyst script at `../video-analyst/scripts/analyze.py` and its requirements (Python 3, `ffmpeg`).
 
 Saved prompts:

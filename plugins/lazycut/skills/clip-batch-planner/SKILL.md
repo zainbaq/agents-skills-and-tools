@@ -25,6 +25,7 @@ Turn a pile of gameplay files into a planned run of Shorts, Reels, and TikToks.
   - Any run-quality facts to state (no damage, first try, counts)?
   - Voiceover on all, some, or none?
   - Which platforms, and how many posts per day?
+- **Game primer path** (optional): a primer written by the game-primer skill. Read it first: it names the events, on-screen cues, and HUD positions for this game, and the claims that need the creator's confirmation.
 - **Requirements**: the other lazycut skills and their requirements. Web search for names.
 
 ## Process
