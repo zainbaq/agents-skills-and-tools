@@ -9,6 +9,7 @@ PLAN = {
   "screen": [x, y, w, h],               # optional pre-crop of the source (e.g. to drop borders)
   "focus_x": 0.5,                       # crop / fg_aspect: horizontal centre of the kept window, 0..1
   "fg_aspect": 1.333,                   # fit layout only: trim the sides to this shape so footage is bigger (omit = keep shape)
+  "fps": 30,                            # optional: force an output frame rate (omit = keep the source frame rate)
   "captions": [{"t0": 0, "t1": 3, "text": "...", "pos": "top|center|bottom", "color": "white|gold"}]
 }
 Caption times are seconds from the START OF THE OUTPUT clip.
@@ -130,7 +131,8 @@ def main(plan_path):
     gf = os.path.join(tmp, "graph.txt")
     open(gf, "w", encoding="utf-8").write(graph)
     cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(p["start"]), "-to", str(p["end"]), "-i", p["source"],
-           "-filter_complex_script", gf, "-map", "[v]", "-map", "0:a?", "-r", "30",
+           "-filter_complex_script", gf, "-map", "[v]", "-map", "0:a?",
+           *(["-r", str(p["fps"])] if p.get("fps") else []),  # default: keep the source frame rate
            "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", p["out"]]
     r = subprocess.run(cmd, capture_output=True, text=True)

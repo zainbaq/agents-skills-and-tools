@@ -73,5 +73,5 @@ Send the video file with the session's file-sending tool when it has one. In the
 
 ## Notes
 
-- Output is H.264, 30 fps, AAC audio, 1080x1920 for vertical layouts. A 50 s clip lands around 45 MB.
+- Output is H.264 at the source frame rate, AAC audio, 1080x1920 for vertical layouts. Set `fps` in the plan only when a lower rate is wanted. A 50 s clip at 30 fps lands around 45 MB; 60 fps is larger.
 - If the layout is `none` and the source is large, expect a longer render.
