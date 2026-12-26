@@ -1,0 +1,51 @@
+{
+  "video": "footage/boss_fight_01.mp4",
+  "analysis_folder": "lazycut-out/analysis/boss_fight_01",
+  "primer": null,
+  "subject": "Example Boss",
+  "source": {"duration_s": 170.0, "width": 2560, "height": 1440, "fps": 60.0, "has_audio": true},
+  "prompt": null,
+  "saved_prompts_used": ["longest exchange with no visible health loss", "turning point", "costliest mistake", "finisher"],
+  "target_length_s": [20, 45],
+  "notes": [
+    "Ranges come from sampled still frames, not from watching the video.",
+    "No audio awareness: a cut may clip dialogue or a music hit."
+  ],
+  "post_advice": "Post 1 and 2. They show different things.",
+  "candidates": [
+    {
+      "rank": 1,
+      "name": "Guard break into the finisher",
+      "angle": "finisher",
+      "start_s": 141.5,
+      "end_s": 164.0,
+      "length_s": 22.5,
+      "why": "The fight ends inside the range with a close-up finisher.",
+      "payoff_t_s": 19.0,
+      "payoff": "finisher animation at 160.5",
+      "dead_time": [],
+      "crop_warning": "The player's health bar (bottom left) is outside a centred 9:16 crop.",
+      "counted_events": [
+        {"event": "health drop", "count": 2, "times_s": [143.0, 144.5], "confirmed": false}
+      ],
+      "note": "Payoff is later than 7 s in: the first on-screen text must promise it.",
+      "rendered": false
+    },
+    {
+      "rank": 2,
+      "name": "Twenty seconds of parries",
+      "angle": "longest exchange with no visible health loss",
+      "start_s": 104.5,
+      "end_s": 124.5,
+      "length_s": 20.0,
+      "why": "A continuous exchange with a guard break at the end.",
+      "payoff_t_s": 13.0,
+      "payoff": "guard break at 117.5",
+      "dead_time": [],
+      "crop_warning": null,
+      "counted_events": [],
+      "note": "Lands cleanly: it opens on a clash and ends on the break.",
+      "rendered": false
+    }
+  ]
+}

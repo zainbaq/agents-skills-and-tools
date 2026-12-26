@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Sample a video into timestamped contact sheets + a motion track.
 usage: analyze.py VIDEO OUTDIR [--start S --end E --fps F] [--zoom T X Y W H]
+       analyze.py VIDEO OUTDIR --bar X Y W H [--bar-fps F] [--start S --end E]   (adds a fill track for one HUD bar)
 """
 import argparse, json, os, re, subprocess, sys
 
@@ -62,6 +63,54 @@ def motion(src, start, end, bucket=0.5):
             run_start = None
     return track, dead
 
+def bar_track(src, start, end, box, fps=4.0, cols=200, min_step=0.05):
+    """Fill level (0..1, measured from the left) of one horizontal HUD bar, sampled at `fps`.
+    box = x, y, w, h in source pixels, drawn around the bar at its FULL length.
+    A column counts as filled when it is brighter than the midpoint of the dark and bright levels seen in the box.
+    A bright scene behind the empty part of a bar reads as extra fill, so rises shorter than 3 s are removed.
+    Returns the track plus the changes of at least `min_step` that hold for the next sample. All values are estimates."""
+    x, y, w, h = box
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-to", str(end), "-i", src, "-an",
+                        "-vf", f"fps={fps},crop={w}:{h}:{x}:{y},scale={cols}:1:flags=area,format=gray",
+                        "-f", "rawvideo", "-"], capture_output=True)
+    rows = [r.stdout[i:i + cols] for i in range(0, len(r.stdout) - cols + 1, cols)]
+    if not rows:
+        return None
+    flat = sorted(b for row in rows for b in row)
+    lo, hi = flat[int(len(flat) * 0.05)], flat[int(len(flat) * 0.95)]
+    if hi - lo < 40:  # the box never shows a clear filled and empty state
+        return {"box": [x, y, w, h], "sample_fps": fps, "error": "no clear contrast in the box; check the coordinates"}
+    thr, gap = (lo + hi) / 2, max(2, cols // 50)
+    fills = []
+    for row in rows:
+        last, miss = 0, 0
+        for i, b in enumerate(row):
+            if b >= thr:
+                last, miss = i + 1, 0
+            else:
+                miss += 1
+                if miss > gap:
+                    break
+        fills.append(round(last / cols, 3))
+    k = max(1, int(fps * 1.5))  # rolling minimum then maximum over 3 s: drops keep their time, short rises vanish
+    lo_env = [min(fills[max(0, i - k):i + k + 1]) for i in range(len(fills))]
+    sm = [max(lo_env[max(0, i - k):i + k + 1]) for i in range(len(fills))]
+    track = [{"t": round(start + i / fps, 2), "fill": f} for i, f in enumerate(sm)]
+    changes, level = [], sm[0]
+    for i in range(1, len(sm) - 1):
+        if abs(sm[i] - level) >= min_step and abs(sm[i + 1] - level) >= min_step:
+            j = i  # follow the move until it settles, so one hit is one change
+            while j + 1 < len(sm) and abs(sm[j + 1] - sm[j]) >= 0.01 and (sm[j + 1] - sm[j]) * (sm[i] - level) > 0:
+                j += 1
+            changes.append({"t": track[i]["t"], "from": round(level, 2), "to": round(sm[j], 2),
+                            "kind": "drop" if sm[j] < level else "rise"})
+            level = sm[j]
+        elif abs(sm[i] - level) < min_step:
+            level = level * 0.8 + sm[i] * 0.2  # drift slowly with noise
+    return {"box": [x, y, w, h], "sample_fps": fps, "threshold": round(thr, 1), "start_fill": sm[0], "end_fill": sm[-1],
+            "min_fill": min(sm), "drops": sum(c["kind"] == "drop" for c in changes),
+            "rises": sum(c["kind"] == "rise" for c in changes), "changes": changes, "track": track}
+
 def loudness(src):
     r = run(["ffmpeg", "-hide_banner", "-i", src, "-vn", "-af", "volumedetect", "-f", "null", "-"])
     m = re.search(r"mean_volume: ([-\d.]+) dB", r.stderr)
@@ -73,6 +122,8 @@ if __name__ == "__main__":
     ap.add_argument("--start", type=float, default=0); ap.add_argument("--end", type=float)
     ap.add_argument("--fps", type=float)
     ap.add_argument("--zoom", nargs=5, metavar=("T", "X", "Y", "W", "H"))
+    ap.add_argument("--bar", nargs=4, type=int, metavar=("X", "Y", "W", "H"))
+    ap.add_argument("--bar-fps", type=float, default=4.0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     info = probe(a.src)
@@ -84,7 +135,12 @@ if __name__ == "__main__":
         print(dst); sys.exit()
     end = a.end or info["duration"]
     span = end - a.start
-    fps = a.fps or min(2.0, max(0.1, 144 / span))  # cap a pass at ~144 frames (12 sheets)
+    if a.bar:  # fill track for one HUD bar; no contact sheets
+        bar = bar_track(a.src, a.start, end, a.bar, a.bar_fps)
+        json.dump(bar, open(os.path.join(a.out, "bar.json"), "w", encoding="utf-8"))
+        print(json.dumps({k: v for k, v in (bar or {}).items() if k != "track"}, indent=1)); sys.exit()
+    # up to 2 fps on short videos (~144 frames), never under 1 fps up to 10 minutes, ~600 frames beyond that
+    fps = a.fps or min(2.0, max(144 / span, min(1.0, 600 / span)))
     files = sheets(a.src, a.out, a.start, end, fps)
     track, dead = motion(a.src, a.start, end)
     info.update({"window": [a.start, end], "sample_fps": round(fps, 3), "sheets": files,

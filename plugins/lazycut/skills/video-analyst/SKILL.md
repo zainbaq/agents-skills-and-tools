@@ -22,17 +22,18 @@ Turn a video file into a timestamped account of what happens in it, plus the fac
 - **Output folder** (required from a caller; default `lazycut-out/analysis/<video name>/` in the working directory): where contact sheets, `analysis.json`, and the report are written. It must not be the folder holding the video.
 - **Creator-confirmed facts** (optional): run-quality statements such as no damage, hit counts, first try.
 - **Game primer path** (optional): a primer written by the game-primer skill. Read it first: it names the events, on-screen cues, and HUD positions for this game, and the claims that need the creator's confirmation.
-- **Requirements**: Python 3 (standard library only) and `ffmpeg` with `ffprobe` on the path. Web search for step 5.
+- **Requirements**: Python 3 (standard library only) and `ffmpeg` with `ffprobe` on the path. Web search for step 6.
 
 ## Process
 
-Run `scripts/analyze.py` (relative to this skill's folder). Run it; do not read it into context. `OUT` below is the output folder.
+Run `scripts/analyze.py` (relative to this skill's folder). Run it; do not read it into context. `OUT` below is the output folder. Commands are written with `python`; use whichever Python 3 command the machine has (`python3`, `python`, or `py -3`).
 
-1. Coarse pass: `python3 scripts/analyze.py VIDEO OUT/`. It prints duration, size, sample rate, dead-time ranges, and writes timestamped contact sheets `OUT/sheet_NN.jpg` (12 frames each) plus `OUT/analysis.json` with a 0.5 s motion track. Read every sheet with the Read tool.
+1. Coarse pass: `python scripts/analyze.py VIDEO OUT/`. It prints duration, size, sample rate, dead-time ranges, and writes timestamped contact sheets `OUT/sheet_NN.jpg` (12 frames each) plus `OUT/analysis.json` with a 0.5 s motion track. Read every sheet with the Read tool.
 2. Refine pass: for each moment that matters (hook, payoff, any candidate trim point, any claimed count), re-run on a narrow window at higher rate, for example `--start 24 --end 36 --fps 4` into a separate subfolder. Use up to 10 fps on windows of a few seconds.
 3. Read on-screen text: `--zoom T X Y W H` writes one enlarged crop (source pixel coordinates). Use it for HUD panels, objective text, prompts, names, and watermarks. Quote game text exactly as shown.
-4. For videos longer than about 5 minutes, the coarse pass drops below 1 frame per second. Say so, then refine the windows the motion track marks as high, plus the first 10 seconds and the ending.
-5. Research: web-search every proper noun read off the screen (game, mission, boss, character, vehicle, location) for canonical spelling and context. Correct the user's misspellings. Skip thin AI-written guide sites.
+4. The coarse pass samples at 1 to 2 frames per second for videos up to 10 minutes (a 10-minute video gives 50 sheets). For longer videos it drops below 1 frame per second. Say so, then refine the windows the motion track marks as high, plus the first 10 seconds and the ending.
+5. Track a HUD bar when hits, heals, or a health claim matter: `python scripts/analyze.py VIDEO OUT/ --bar X Y W H` (source pixels around the bar at its full length; take them from the game primer or a `--zoom` crop). It writes `OUT/bar.json` with the fill level four times a second and a list of drops and rises. Treat every drop and rise as an estimate: check each against a refine pass, and put the counts under Facts to confirm. Known limits: changes under 5% of the box are not listed; a rise shorter than 3 s is removed, so a heal that is hit away at once is missed and a rise can be timed a few seconds late; a move from 0 at the start or to 0 at the end is usually the HUD appearing or leaving, not a heal or a hit; a bar the same brightness as the scene behind it cannot be tracked.
+6. Research: web-search every proper noun read off the screen (game, mission, boss, character, vehicle, location) for canonical spelling and context. Correct the user's misspellings. Skip thin AI-written guide sites.
 
 ## Outputs
 

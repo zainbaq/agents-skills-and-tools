@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clip-finder candidates",
+  "description": "Clip candidates picked from one analysed video. All times are seconds in source time.",
+  "type": "object",
+  "required": ["video", "analysis_folder", "source", "target_length_s", "candidates"],
+  "additionalProperties": false,
+  "properties": {
+    "video": {"type": "string", "description": "Path of the source video."},
+    "analysis_folder": {"type": "string", "description": "The video-analyst output folder the candidates were picked from."},
+    "primer": {"type": ["string", "null"], "description": "Path of the game primer used, if any."},
+    "subject": {"type": ["string", "null"], "description": "What the video is about, spelled as on screen (a boss, a mission, a level)."},
+    "source": {
+      "type": "object",
+      "required": ["duration_s", "width", "height", "fps", "has_audio"],
+      "additionalProperties": false,
+      "properties": {
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "fps": {"type": "number", "exclusiveMinimum": 0},
+        "has_audio": {"type": "boolean"}
+      }
+    },
+    "prompt": {"type": ["string", "null"], "description": "The creator's request, or null when saved prompts were used."},
+    "saved_prompts_used": {"type": "array", "items": {"type": "string"}},
+    "target_length_s": {
+      "type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2,
+      "description": "Shortest and longest wanted clip length."
+    },
+    "notes": {"type": "array", "items": {"type": "string"}, "description": "Limits that apply to every candidate, such as no audio awareness."},
+    "post_advice": {"type": ["string", "null"], "description": "Which candidates to post and which to drop as repeats."},
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["rank", "name", "angle", "start_s", "end_s", "length_s", "why", "payoff_t_s", "dead_time", "crop_warning", "counted_events", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "rank": {"type": "integer", "minimum": 1, "description": "1 is the strongest."},
+          "name": {"type": "string"},
+          "angle": {"type": "string", "description": "The prompt or angle this candidate answers. No two posted candidates share one."},
+          "start_s": {"type": "number", "minimum": 0},
+          "end_s": {"type": "number", "exclusiveMinimum": 0},
+          "length_s": {"type": "number", "minimum": 3, "description": "end_s minus start_s. One continuous range of at least 3 s."},
+          "why": {"type": "string", "description": "Why it works, in one line."},
+          "payoff_t_s": {"type": "number", "minimum": 0, "description": "Seconds from clip start to the payoff."},
+          "payoff": {"type": ["string", "null"], "description": "What the payoff is and its source time."},
+          "dead_time": {
+            "type": "array",
+            "description": "Low-motion ranges inside the clip, in source time.",
+            "items": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2}
+          },
+          "crop_warning": {"type": ["string", "null"], "description": "What a centred 9:16 crop would cut, or null when it is safe."},
+          "counted_events": {
+            "type": "array",
+            "description": "Counts seen in sampled frames. Each one needs the creator's confirmation before it is used in a title or caption.",
+            "items": {
+              "type": "object",
+              "required": ["event", "count", "confirmed"],
+              "additionalProperties": false,
+              "properties": {
+                "event": {"type": "string"},
+                "count": {"type": "integer", "minimum": 0},
+                "times_s": {"type": "array", "items": {"type": "number"}},
+                "confirmed": {"type": "boolean", "description": "True only when the creator has confirmed the count."}
+              }
+            }
+          },
+          "note": {"type": "string", "description": "The analysis note chosen by the rules in the skill."},
+          "rendered": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

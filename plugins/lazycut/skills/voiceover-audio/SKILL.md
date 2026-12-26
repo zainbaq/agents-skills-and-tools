@@ -48,16 +48,16 @@ curl -sSL -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/release
 
 Voices: American male `am_michael` (default), `am_adam`, `am_eric`, `am_liam`, `am_onyx`, `am_fenrir`, `am_puck`, `am_echo`; American female `af_heart`, `af_bella`, `af_nova`, `af_sarah`, `af_sky`; British `bm_george`, `bm_daniel`, `bm_lewis`, `bf_emma`, `bf_alice`.
 
-Generate one file per line:
+Generate one file per line (commands are written with `python`; use whichever Python 3 command the machine has: `python3`, `python`, or `py -3`):
 ```bash
-python3 scripts/voice.py lines.json vo --voice am_michael --models tts
+python scripts/voice.py lines.json vo --voice am_michael --models tts
 ```
 It prints each line's length against its slot and exits non-zero if any line runs over. For a line that runs over, shorten the line first; only then try `--speed 1.1`. Never push speed past 1.15.
 
 ### Mix
 
 ```bash
-python3 scripts/mix.py clip.mp4 lines.json vo clip_voiceover.mp4
+python scripts/mix.py clip.mp4 lines.json vo clip_voiceover.mp4
 ```
 - Each line is levelled to the same loudness, so short and long lines match.
 - The original audio plays at half volume (`--bed 0.5`) and dips further under each line. Use `--bed 0.3` for busy game audio, `--bed 0` to remove it.

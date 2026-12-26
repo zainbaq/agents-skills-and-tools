@@ -66,7 +66,7 @@ Every copyable field goes in its own code block. Tag each recommendation with th
 
 ### The gate
 
-Write each package as JSON in the output folder and run `python3 scripts/check.py package.json` (path relative to this skill's folder). Run the script; do not read it into context. Put only creator-confirmed facts in `facts`.
+Write each package as JSON in the output folder and run `python scripts/check.py package.json` (path relative to this skill's folder; use whichever Python 3 command the machine has: `python3`, `python`, or `py -3`). Run the script; do not read it into context. Put only creator-confirmed facts in `facts`.
 
 Package fields: `platform` (`youtube`, `shorts`, `reels`, or `tiktok`), `topic`, `subject`, `handle` (the channel handle from the brief, with the @), `title`, `alternates`, `description`, `tags`, `thumbnail_word`, `captions` (each with `t0`, `t1`, `text`), `facts` (for example `{"no_damage": true, "final_boss": false}`), `strategy` (`search_first` or `hook_first`), and `true_tags` (genre tags confirmed true for this game).
 

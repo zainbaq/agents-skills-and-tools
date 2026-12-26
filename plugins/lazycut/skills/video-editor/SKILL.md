@@ -52,7 +52,7 @@ Text always stays out of the top 12% and bottom 15% of a vertical frame, where p
 
 1. Write the plan as `plan.json` in the output folder. The schema is printed in the docstring at the top of `scripts/render.py`; the fields are `source`, `out`, `start`, `end`, `layout`, `screen`, `focus_x`, `fg_aspect`, and `captions` (each with `t0`, `t1`, `text`, `pos`, `color`). Caption times are seconds from the start of the output clip, not the source.
 2. Fonts: use Anton if present. If not, try `curl -sSL -o ~/fonts/Anton-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf`. The script falls back to a system bold font.
-3. Run `python3 scripts/render.py plan.json` (path relative to this skill's folder). Run the script; do not read it into context. A 50 s clip takes about a minute.
+3. Run `python scripts/render.py plan.json` (path relative to this skill's folder; use whichever Python 3 command the machine has: `python3`, `python`, or `py -3`). Run the script; do not read it into context. A 50 s clip takes about a minute.
 4. Check the result before sending: grab one frame from the middle of each caption, tile them, and read the image. Confirm wrapping, placement, timing against the action, and that nothing covers key gameplay. Replace the frame numbers with the middle frame of each caption (seconds x 30):
 
 ```bash

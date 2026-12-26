@@ -24,10 +24,12 @@ Pick clip candidates from an analysed video and hand the chosen one to the video
 - **Game primer path** (optional): a primer written by the game-primer skill. Read it first: it names the events, on-screen cues, and HUD positions for this game, and the claims that need the creator's confirmation.
 - **Requirements**: the video-analyst script at `../video-analyst/scripts/analyze.py` and its requirements (Python 3, `ffmpeg`).
 
-Saved prompts:
-- Boss fights: longest clean exchange, phase change, finisher, the one hit taken.
+Saved prompts, used when no prompt is given:
+- Combat and boss fights: the longest exchange with no visible health loss, the turning point (a phase change, a guard break, or the closest call), the costliest mistake, the finisher.
 - Open-world or story games: the plan going wrong, the chase, the escape, the payoff.
 - Anything else: best 30 seconds, opening, ending.
+
+When a game primer is given, swap in its own events for the generic ones (its name for a perfect dodge, a guard break, an execution) and add one prompt per event it marks as a highlight. A saved prompt that the video has no moment for gets no candidate: say so and move on. Never bend a prompt to fit, and never read a prompt as a claim about the run ("no visible health loss" in one range is not a no-damage fight).
 
 ## Process
 
@@ -52,6 +54,8 @@ Saved prompts:
 ## Outputs
 
 Write the candidates to `candidates.md` and `candidates.json` in the output folder and report both paths back. Then give the list in the reply.
+
+`candidates.json` follows [references/candidates.schema.json](references/candidates.schema.json); a filled example is at [references/candidates.example.json](references/candidates.example.json). Use exactly those field names, with every time in seconds of source time, so the video-editor and batch-planner skills can read the file without guessing.
 
 A numbered list, strongest first. Per candidate: name, `M:SS.s-M:SS.s` in source time, length, why it works in one line, payoff time, dead time, crop warning, the analysis note.
 
