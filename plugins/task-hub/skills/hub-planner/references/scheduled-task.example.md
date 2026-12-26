@@ -13,7 +13,7 @@ The hub-planner skill is written to run unattended. This file is the prompt and 
 | Permission mode | One that does not stop to ask, since nobody is watching |
 | Notifications | Push on, email off |
 
-Pick minutes away from the top of the hour. Move the hours whenever your time zone or waking hours change, and update the brief's "Location and hours" table at the same time.
+Pick minutes away from the top of the hour. Move the hours whenever your time zone or waking hours change, and update the brief's "Location and hours" table at the same time. Keep the brief's "hours between runs" equal to the gap in this schedule: the once-a-day and once-a-week steps rely on it.
 
 ## Prompt
 

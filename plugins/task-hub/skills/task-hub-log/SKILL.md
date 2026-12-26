@@ -42,7 +42,7 @@ Never log:
    - section: from step 3
    - assignee: the current user
    - due date: only if the chat gave a real deadline
-   - notes, one per line: `Source: chat`, `Chat: <project or topic>`, `Estimate: <your estimate>`, `Order: <position>` when order matters, and `Urgent: yes` when it needs action within 24 hours
+   - notes, one per line: `Source: chat`, `Chat: <project or topic>`, `Estimate: <your estimate>`, `Order: <position>` when order matters, `Urgent: yes` when it needs action within 24 hours, and `Status: blocked` plus `Blocked-by: <what it waits on>` when it cannot start yet
 6. If there are more than 6 items, log the 6 that come first and count the rest.
 7. If the user said they finished something that is open in the hub, mark that task complete.
 

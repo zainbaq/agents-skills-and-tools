@@ -30,7 +30,7 @@ Nothing from these is ever logged, scheduled or read.
 ## Calendars
 
 - Primary calendar (blocks are created here):
-- Read-only calendars and how to read them (for example: free/busy only; never place a block on Busy or Tentative):
+- Read-only calendars and how to read them (calendars not listed here are never read) (for example: free/busy only; never place a block on Busy or Tentative):
 - Protected events never to overlap:
 - Events to read in a special way (for example: untimed family events are evening events):
 
@@ -41,24 +41,27 @@ Nothing from these is ever logged, scheduled or read.
 |  |  |  |  |  |  |
 
 - Inside work hours, place only things of at most ___ minutes, or clearly urgent ones.
+- Hours between runs (from the scheduled task's schedule):
 
 ## Limits
 
-- Most blocks in one day (not counting standing items):
-- Most hours of blocks in any 7 days:
-- Caps on single workstreams:
+- Most blocks in one day (standing items and done blocks are not counted; back-to-back blocks of 2 hours or less in total count as one):
+- Most hours of blocks in any 7 days (a maximum; give one number):
+- Caps on single workstreams (maximum hours a week):
 
 ## Standing items
 
 Added once a week; they have no Asana task.
 
-| Item | How many a week | Usual time | When to skip |
-| --- | --- | --- | --- |
-|  |  |  |  |
+Give a usual time for every row of the "Location and hours" table; an item with no time for the current location is not added.
+
+| Item | Block title | How many a week | Usual time | When to skip |
+| --- | --- | --- | --- | --- |
+|  |  |  |  |  |
 
 ## Daily next-steps review
 
-- Runs on the first run after (local time):
+- Runs on the run that starts at or after (local time):
 - Sections covered:
 
 | Section | Memory files and folders to read |
