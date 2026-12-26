@@ -6,12 +6,12 @@
 - [ ] Open and merge a pull request for the task-hub-followups branch (est: 15m) <!-- asana:1221844618999598 -->
 - [ ] Review the task-hub pod and move the live skills and scheduled task onto it (est: 1h) <!-- asana:1221844011377173 -->
 - [ ] Fill the hub brief blanks and confirm the planner's limit rules (est: 20m) <!-- asana:1221844441157677 -->
-- [ ] Point the zainbaq-pods marketplace at main (est: 10m) <!-- asana:1221844534225119 -->
 - [ ] Sign the eval sandbox in so plugin evals can run (est: 15m) <!-- asana:1221843882805762 -->
 - [ ] Run the game-primer evals (est: 30m, due: 2026-12-31) <!-- asana:1221671327286228 -->
 - [ ] Run the task-hub evals (est: 30m) <!-- asana:1221869736429723 -->
 
 ## Done
+- [x] Point the zainbaq-pods marketplace at main (est: 10m, done: 2026-12-26) <!-- asana:1221844534225119 -->
 - [x] Review and merge the pod marketplace pull request (est: 45m, done: 2026-12-26) <!-- asana:1221671097023902 -->
 - [x] Add private terms to .scrub-blocklist (est: 15m, done: 2026-12-26) <!-- asana:1221671205539260 -->
 - [x] Re-run the hub-planner dry run on task-hub 0.1.1 (est: 30m, done: 2026-12-26) <!-- asana:1221844251523802 -->
