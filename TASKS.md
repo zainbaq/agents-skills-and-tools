@@ -4,14 +4,17 @@
 
 ## Open
 - [ ] Review and merge the pod marketplace pull request (est: 45m, due: 2026-12-29) <!-- asana:1221671097023902 -->
-- [ ] Reinstall the lazycut pod at 0.2.1 (est: 10m, due: 2026-12-30) <!-- asana:1221671059804916 -->
 - [ ] Add private terms to .scrub-blocklist (est: 15m, due: 2026-12-26) <!-- asana:1221671205539260 -->
+- [ ] Review the task-hub pod and move the live skills and scheduled task onto it (est: 1h) <!-- asana:1221844011377173 -->
+- [ ] Sign the eval sandbox in so plugin evals can run (est: 15m) <!-- asana:1221843882805762 -->
 - [ ] Run the game-primer evals (est: 30m, due: 2026-12-31) <!-- asana:1221671327286228 -->
-- [ ] Replace python3 with a portable command in lazycut skill docs (est: 30m) <!-- asana:1221671205515976 -->
-- [ ] Define a schema for clip-finder candidates.json (est: 1h) <!-- asana:1221671327255981 -->
-- [ ] Rework clip-finder saved prompts to fit any game (est: 1h) <!-- asana:1221671205390157 -->
-- [ ] Keep at least 1 fps in the analyze.py coarse pass on long videos (est: 1h) <!-- asana:1221671205573060 -->
-- [ ] Add health-bar tracking to analyze.py (est: 3h) <!-- asana:1221671327318792 -->
+- [ ] Run the task-hub evals (est: 30m) <!-- asana:1221869736429723 -->
 
 ## Done
+- [x] Reinstall the lazycut pod at 0.2.1 (est: 10m, done: 2026-12-26) <!-- asana:1221671059804916 -->
+- [x] Replace python3 with a portable command in lazycut skill docs (est: 30m, done: 2026-12-26) <!-- asana:1221671205515976 -->
+- [x] Define a schema for clip-finder candidates.json (est: 1h, done: 2026-12-26) <!-- asana:1221671327255981 -->
+- [x] Rework clip-finder saved prompts to fit any game (est: 1h, done: 2026-12-26) <!-- asana:1221671205390157 -->
+- [x] Keep at least 1 fps in the analyze.py coarse pass on long videos (est: 1h, done: 2026-12-26) <!-- asana:1221671205573060 -->
+- [x] Add health-bar tracking to analyze.py (est: 3h, done: 2026-12-26) <!-- asana:1221671327318792 -->
 - [x] Check CI on the pod-marketplace branch (est: 15m, done: 2026-12-26) <!-- asana:1221671059770892 -->
