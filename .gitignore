@@ -2,6 +2,7 @@
 # Local-only files: never commit
 .scrub-blocklist
 channel-brief.local.md
+task-hub-brief.local.md
 lazycut-skills.zip
 __pycache__/
 plugins/*/evals/results/

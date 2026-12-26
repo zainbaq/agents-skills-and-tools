@@ -11,6 +11,11 @@
       "description": "Takes raw gameplay footage to a published short-form post: analyse, pick clips, plan, edit, voice over, and package."
     },
     {
+      "name": "task-hub",
+      "source": "./plugins/task-hub",
+      "description": "Keeps one Asana task hub fed and scheduled: syncs repository task lists, logs tasks from chats, and plans calendar time blocks on a scheduled run."
+    },
+    {
       "name": "promethean-talos",
       "source": {
         "source": "github",

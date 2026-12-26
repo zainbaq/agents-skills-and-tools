@@ -16,6 +16,7 @@ A general-purpose collection of unrelated skills is not a pod and does not ship 
 | Pod | Job | Skills |
 | --- | --- | --- |
 | [`lazycut`](plugins/lazycut/) | Takes raw gameplay footage to a published short-form post. | 10 |
+| [`task-hub`](plugins/task-hub/) | Keeps one Asana task hub fed and scheduled. | 3 |
 
 ### lazycut
 
@@ -88,6 +89,22 @@ The marketplace also lists `promethean-talos`. It lives in its own repository, [
 - `promethean-talos` is fetched from a different repository. Review that repository separately.
 - This repository contains no credentials. If you find something sensitive, please open an issue.
 
+### task-hub
+
+Three skills around one Asana project, the hub:
+
+| Skill | What it does |
+| --- | --- |
+| `tasks-sync` | Keeps a repository's `TASKS.md` and the hub in step, in both directions. |
+| `task-hub-log` | Logs the action items a chat leaves you with to the hub. |
+| `hub-planner` | On a scheduled run, turns open hub tasks into calendar time blocks, copies done marks both ways, takes in email that needs action, and reports what changed. |
+
+**Hub brief:** the skills contain no names, IDs, calendars or hours. Copy [`hub-brief.example.md`](plugins/task-hub/skills/hub-planner/references/hub-brief.example.md), fill it in, and give it to the skills that ask for one. Keep the filled-in copy out of public repositories.
+
+**Scheduled task:** [`scheduled-task.example.md`](plugins/task-hub/skills/hub-planner/references/scheduled-task.example.md) holds the prompt and settings for the task that runs `hub-planner`.
+
+**Needs:** Asana, calendar and email connectors. These skills create and complete Asana tasks and create, move and delete their own calendar blocks.
+
 ## Repository layout
 
 | Path | What it is |
@@ -95,6 +112,7 @@ The marketplace also lists `promethean-talos`. It lives in its own repository, [
 | `.claude-plugin/marketplace.json` | The marketplace manifest. |
 | `plugins/` | One folder per pod. |
 | `plugins/lazycut/evals/` | Trigger prompts for each lazycut skill. |
+| `plugins/task-hub/evals/` | Trigger prompts for each task-hub skill. |
 | `scripts/` | Repository checks: `lint_skills.py` and `scrub_check.py`. |
 | `archive/` | Older content. See below. |
 | `msft/` | Azure AI Search, Copilot Studio and Power Automate reference files. |
