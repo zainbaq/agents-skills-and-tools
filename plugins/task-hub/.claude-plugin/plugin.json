@@ -1,0 +1,16 @@
+{
+  "name": "task-hub",
+  "version": "0.1.1",
+  "description": "Keeps one Asana task hub fed and scheduled: syncs repository task lists, logs tasks from chats, and plans calendar time blocks on a scheduled run.",
+  "author": {
+    "name": "Zain Baquar"
+  },
+  "repository": "https://github.com/zainbaq/agents-skills-and-tools",
+  "license": "MIT",
+  "keywords": [
+    "tasks",
+    "asana",
+    "calendar",
+    "planning"
+  ]
+}
